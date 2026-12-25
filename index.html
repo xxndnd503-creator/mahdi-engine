@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MAHDI ENGINE">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>MAHDI ENGINE</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#090e1b;color:#eef6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{padding:18px 20px;background:#111a2d;border-bottom:1px solid #243451;display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:20px;margin:0;color:#54e6ff;letter-spacing:1px} .tag{font-size:11px;color:#8fa8c8}
+    main{padding:16px;max-width:900px;margin:auto}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    button{border:1px solid #31527a;background:#142746;color:#eaf7ff;padding:11px 15px;border-radius:10px;font-size:14px}
+    button.primary{background:#087eaa;border-color:#16c8ed;font-weight:700}
+    .workspace{display:grid;grid-template-columns:140px 1fr;min-height:320px;border:1px solid #263957;border-radius:14px;overflow:hidden;background:#101a2c}
+    aside{padding:13px;background:#0d1627;border-left:1px solid #263957}.aside-title{color:#54e6ff;font-size:12px;margin-bottom:14px}
+    .node{padding:9px;border-radius:8px;background:#182943;margin:7px 0;font-size:13px}
+    .world{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px;background-image:linear-gradient(#17243a 1px,transparent 1px),linear-gradient(90deg,#17243a 1px,transparent 1px);background-size:28px 28px}
+    .player{width:42px;height:42px;border-radius:50%;background:#35ddf5;box-shadow:0 0 24px #35ddf588;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+    .hint{position:absolute;bottom:12px;color:#8094b2;font-size:12px}
+    .panel{margin-top:14px;padding:15px;border:1px solid #263957;border-radius:12px;background:#101a2c}
+    .panel h2{font-size:13px;color:#54e6ff;margin:0 0 8px}.panel p{font-size:13px;color:#9eb0c9;margin:0}
+    @media(max-width:520px){.workspace{grid-template-columns:105px 1fr}aside{padding:10px}.world{min-height:280px}}
+  </style>
+</head>
+<body>
+<header><div><h1>MAHDI ENGINE</h1><div class="tag">2D GAME ENGINE • FIRST WEB BUILD</div></div><div class="tag">v0.1</div></header>
+<main>
+  <div class="toolbar">
+    <button class="primary" id="run">▶ تشغيل</button>
+    <button id="reset">إعادة اللاعب للوسط</button>
+  </div>
+  <section class="workspace">
+    <aside><div class="aside-title">المشهد SCENE</div><div class="node">World</div><div class="node">Player</div><div class="node">Camera</div></aside>
+    <div class="world" id="world"><div class="player" id="player"></div><div class="hint">منطقة العالم ثنائية الأبعاد</div></div>
+  </section>
+  <section class="panel"><h2>INSPECTOR</h2><p id="status">اختر تشغيل، أو المس داخل العالم لنقل اللاعب إلى المكان الذي لمسته.</p></section>
+</main>
+<script>
+const player=document.getElementById('player'), world=document.getElementById('world'), status=document.getElementById('status');
+world.addEventListener('pointerdown',e=>{const r=world.getBoundingClientRect();player.style.left=(e.clientX-r.left)+'px';player.style.top=(e.clientY-r.top)+'px';player.style.transform='translate(-50%,-50%)';status.textContent='تم نقل اللاعب إلى الموقع المحدد.'});
+document.getElementById('reset').onclick=()=>{player.style.left='50%';player.style.top='50%';status.textContent='تمت إعادة اللاعب إلى الوسط.'};
+document.getElementById('run').onclick=()=>{status.textContent='المحرك التجريبي يعمل. هذه بداية بناء محرر MAHDI ENGINE.'};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
